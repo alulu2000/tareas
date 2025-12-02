@@ -1,0 +1,88 @@
+<!--Ronald Januario Ramirez Cruz #20232000791-->
+<!--Andrea Lourdes Valladares Rivera #2019202031452 -->
+<!--Roberto Andres Flores Deras #20220300767-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Café Dulce Aroma - Inicio</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/estilo_base.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="img/logo.png" alt="Café Dulce Aroma - Sabor que inspira">
+    </div> 
+    <h1 class="titulo-principal">Café Dulce Aroma, Sabor que inspira</h1>
+    <nav class="nav">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="acercade.html">Acerca de nosotros</a>
+      <a href="contacto.html">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-texto">
+        <h1>El mejor café de la ciudad</h1>
+        <p>
+          Disfruta granos seleccionados de origen hondureño, tostados de forma artesanal
+          para ofrecerte una experiencia llena de sabor y aroma.
+        </p>
+        <a href="contacto.html" class="btn">Haz tu pedido</a>
+      </div>
+      <div class="hero-imagen">
+        <div class="taza"></div>
+      </div>
+    </section>
+
+    <section class="productos">
+      <h2>Nuestros productos</h2>
+      <div class="tarjetas">
+        <article class="tarjeta" onclick="hacerPedido('Cappuccino Clásico')">
+          <h3>Cappuccino Clásico</h3>
+          <p>Mezcla perfecta de espresso, leche vaporizada y espuma cremosa.</p>
+          <span class="precio">L. 75.00</span>
+        </article>
+        <article class="tarjeta" onclick="hacerPedido('Latte Vainilla')">
+          <h3>Latte Vainilla</h3>
+          <p>Suave y aromático, endulzado con un toque de vainilla natural.</p>
+          <span class="precio">L. 80.00</span>
+        </article>
+        <article class="tarjeta" onclick="hacerPedido('Cold Brew')">
+          <h3>Cold Brew</h3>
+          <p>Café frío de extracción lenta, ideal para días calurosos.</p>
+          <span class="precio">L. 85.00</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Café Dulce Aroma — Todos los derechos reservados.</p>
+  </footer>
+  <script>
+  function hacerPedido(producto) {
+    // Redirige a contacto.html con el producto como parámetro en la URL
+    window.location.href = "contacto.html?pedido=" + encodeURIComponent(producto);
+  }
+</script>
+<script>
+  // Al hacer clic en un enlace, aplica la clase fade-out
+  document.querySelectorAll("a").forEach(enlace => {
+    enlace.addEventListener("click", function(event) {
+      event.preventDefault(); // Evita que cambie de página inmediatamente
+      const destino = this.href;
+
+      document.body.classList.add("fade-out");
+
+      // Espera la duración de la transición y luego cambia de página
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 500); // 500ms igual que en el CSS
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Café Dulce Aroma - Acerca de nosotros</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/estilo_base.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="img/logo.png" alt="Café Dulce Aroma - Sabor que inspira">
+    </div>    
+     <h1 class="titulo-principal">Café Dulce Aroma, Sabor que inspira</h1>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="acercade.html" class="activo">Acerca de nosotros</a>
+      <a href="contacto.html">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="acerca">
+      <div class="acerca-texto">
+        <h1>¿Quiénes somos?</h1>
+        <br>
+
+        <p>
+          En Café Dulce Aroma creemos que una buena taza de café puede transformar el día de cualquier persona. Nuestro proyecto nació con la idea de crear un espacio donde el sabor, el aroma y la experiencia se combinen para ofrecer un momento de pausa en medio de la rutina.
+        </p>
+        <br>
+        <p>
+          Desde nuestros inicios hemos buscado trabajar con granos de la mejor calidad, seleccionados cuidadosamente por caficultores hondureños que comparten nuestra pasión por el café artesanal. Cada preparación refleja nuestro compromiso con la excelencia: desde el tueste, el molido y la técnica barista, hasta la dedicación con la que atendemos a cada cliente.
+        </p>
+        <br>
+        <p>
+          Nos caracteriza un ambiente cálido y relajado, ideal para estudiar, trabajar o simplemente disfrutar una charla acompañada de una bebida especial. Nuestro menú incluye desde clásicas preparaciones como espresso, cappuccino y latte, hasta opciones frías, bebidas de temporada y combinaciones exclusivas que hemos ido perfeccionando con el tiempo.
+        </p>
+        <br>
+        <p>
+          Además, impulsamos la cultura cafetera local ofreciendo mezclas nuevas, apoyando productores, y promoviendo prácticas responsables que ayuden a mantener viva la tradición que ha hecho de Honduras una tierra de café excepcional.
+        </p>
+        <br>
+        <p>
+          Cada visita es una oportunidad para conectar, compartir y disfrutar. En Café Dulce Aroma queremos que te sientas como en casa, y que cada taza te recuerde lo especial que puede ser un momento hecho con dedicación.
+        </p>      
+        <br>  
+        <p>
+          Trabajamos con productores locales para garantizar café fresco, justo y
+          sostenible, apoyando a las comunidades cafetaleras.
+        </p>
+      </div>
+
+      <div class="acerca-datos">
+        <div class="dato">
+          <h3>+5 años</h3>
+          <p>Brindando sabor y calidad a nuestros clientes.</p>
+        </div>
+        <div class="dato">
+          <h3>100% hondureño</h3>
+          <p>Granos seleccionados de las mejores regiones del país.</p>
+        </div>
+        <div class="dato">
+          <h3>Ambiente acogedor</h3>
+          <p>Wi-Fi, música suave y atención personalizada.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Café Dulce Aroma — Todos los derechos reservados.</p>
+  </footer>
+  <script>
+  // Al hacer clic en un enlace, aplica la clase fade-out
+  document.querySelectorAll("a").forEach(enlace => {
+    enlace.addEventListener("click", function(event) {
+      event.preventDefault(); // Evita que cambie de página inmediatamente
+      const destino = this.href;
+
+      document.body.classList.add("fade-out");
+
+      // Espera la duración de la transición y luego cambia de página
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 500); // 500ms igual que en el CSS
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Café Dulce Aroma - Contáctanos</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/estilo_base.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="img/logo.png" alt="Café Dulce Aroma - Sabor que inspira">
+    </div> 
+     <h1 class="titulo-principal">Café Dulce Aroma, Sabor que inspira</h1>
+    <nav class="nav">
+      <a href="index.html">Inicio</a>
+      <a href="acercade.html">Acerca de nosotros</a>
+      <a href="contacto.html" class="activo">Contáctanos</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section class="contacto">
+      <div class="contacto-info">
+        <h1>Contáctanos</h1>
+        <p>
+          ¿Tienes dudas, quieres hacer un pedido o cotizar para tu evento?
+          Escríbenos y te responderemos lo antes posible.
+        </p>
+        <ul>
+          <li><strong>Teléfono:</strong> +504 9999-9999</li>
+          <li><strong>Correo:</strong> info@cafedulcearoma.com</li>
+          <li><strong>Dirección:</strong> Avenida Juan Pablo II, Centro Comercial TerraNova, Local 9B, San Pedro Sula, Honduras</li>
+        </ul>
+      </div>
+
+      <form class="formulario" action="#" method="post">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel">
+
+        <label for="asunto">Asunto</label>
+        <input id="asunto" name="asunto" type="text" required>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+
+        <button type="submit" class="btn">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Café Dulce Aroma — Todos los derechos reservados.</p>
+  </footer>
+  <script>
+  // Leer parámetro "pedido" de la URL
+  const params = new URLSearchParams(window.location.search);
+  const pedido = params.get("pedido");
+
+  if (pedido) {
+    // Rellenar automáticamente el campo "Asunto" o "Mensaje"
+    document.getElementById("asunto").value = "Pedido: " + pedido;
+    document.getElementById("mensaje").value = "Quiero ordenar un " + pedido;
+  }
+</script>
+<script>
+  document.querySelector(".formulario").addEventListener("submit", function(event) {
+    event.preventDefault(); // Evita envío automático
+
+    // Obtener valores
+    const nombre = document.getElementById("nombre").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const telefono = document.getElementById("telefono").value.trim();
+    const asunto = document.getElementById("asunto").value.trim();
+    const mensaje = document.getElementById("mensaje").value.trim();
+
+    // Validar que no estén vacíos
+    if (!nombre || !email || !telefono || !asunto || !mensaje) {
+      alert("Por favor, completa todos los campos antes de enviar.");
+      return; // No continúa si falta algo
+    }
+
+    // Si todo está lleno → guardar información
+    const datos = {
+      nombre,
+      email,
+      telefono,
+      asunto,
+      mensaje
+    };
+
+    // Guardar en localStorage
+    localStorage.setItem("pedidoContacto", JSON.stringify(datos));
+
+    alert("✅ Información guardada correctamente. Gracias por tu mensaje.");
+    // Aquí podrías enviar al servidor si tuvieras un backend
+    // this.submit(); // habilita envío real si quieres
+  });
+</script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const datosGuardados = localStorage.getItem("pedidoContacto");
+    if (datosGuardados) {
+      const datos = JSON.parse(datosGuardados);
+      document.getElementById("nombre").value = datos.nombre;
+      document.getElementById("email").value = datos.email;
+      document.getElementById("telefono").value = datos.telefono;
+      document.getElementById("asunto").value = datos.asunto;
+      document.getElementById("mensaje").value = datos.mensaje;
+    }
+  });
+</script>
+<script>
+  // Al hacer clic en un enlace, aplica la clase fade-out
+  document.querySelectorAll("a").forEach(enlace => {
+    enlace.addEventListener("click", function(event) {
+      event.preventDefault(); // Evita que cambie de página inmediatamente
+      const destino = this.href;
+
+      document.body.classList.add("fade-out");
+
+      // Espera la duración de la transición y luego cambia de página
+      setTimeout(() => {
+        window.location.href = destino;
+      }, 500); // 500ms igual que en el CSS
+    });
+  });
+</script>
+</body>
+</html>
